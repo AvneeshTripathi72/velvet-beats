@@ -1,113 +1,70 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Track Lib
 
-# Getting Started
+A bare React Native (`0.89.1`) music player app powered by `react-native-track-player`.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **All Songs Playlist**: Vertical `FlatList` showing all tracks with artwork thumbnails, titles, artists, and albums.
+- **Now Playing Screen**: Tap any track to open the full player with large artwork, song info, seek slider, and play/pause/skip controls.
+- **Back Navigation**: Dedicated Back button plus Android hardware/gesture `BackHandler` support.
+- **Bundled Audio & Artwork**: Includes 10 Indian classical raga-inspired instrumental tracks (`src/assets/audio/track1.wav`–`track10.wav`) and matching mandala artwork (`src/assets/artwork/track1.png`–`track10.png`).
+- **Vector Icons**: `MaterialCommunityIcons` via `react-native-vector-icons`.
+- **Android CI/CD**: GitHub Actions workflow (`.github/workflows/android-apk.yml`) automatically builds and uploads `app-debug.apk` on every push.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Project Structure
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```text
+src/
+├── App.tsx                         # Initializes TrackPlayer and renders MusicPlayer
+├── constants.ts                    # Playlist metadata (tracks, artwork, URLs)
+├── musicPlayerServices.js          # setupPlayer, addTrack, and playbackService
+├── assets/
+│   ├── audio/                      # track1.wav – track10.wav
+│   └── artwork/                    # track1.png – track10.png
+└── components/
+    ├── ControlCenter.tsx           # Previous / Play-Pause / Next controls
+    ├── SongInfo.tsx                # Active track title, artist, album
+    ├── SongSlider.jsx              # Seek slider and timestamps
+    └── Screens/
+        └── MusicPlayer.tsx         # All Songs list & Now Playing screen
 ```
 
-## Step 2: Build and run your app
+## Getting Started
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 1. Install dependencies
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npm install
 ```
 
-### iOS
+### 2. Run on Android
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+npx react-native run-android
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+### 3. Run on iOS
 
-```sh
-npx react-native spm update
+```bash
+npx react-native run-ios
 ```
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+### 4. Type-check
 
-```sh
-npx react-native spm add --deintegrate
+```bash
+npx tsc --noEmit
 ```
 
-#### Using CocoaPods instead
+## Using Your Own Music & Artwork
 
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
+Replace the files in `src/assets/audio/` and `src/assets/artwork/`, then update the entries in `src/constants.ts`.
 
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
+## CI/CD (GitHub Actions)
 
-To switch an existing app from Swift Package Manager to CocoaPods, run:
+Every push to `main` or `master` (or manual trigger via **Actions → Build Android APK → Run workflow**) builds `android/app/build/outputs/apk/debug/app-debug.apk` and uploads it as the **`TrackLib-debug-apk`** artifact.
 
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
+## Notes on React Native 0.89 & New Architecture
 
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+`react-native-track-player@4.1.2` requires two Android patches for New Architecture compatibility:
+- `MusicModule.kt`: `@ReactMethod` functions must use block bodies (`Unit`) instead of expression bodies (`Job`), and `originalItem` needs a null-safe fallback (`?: Bundle()`).
+- `MusicService.kt`: Use `(application as? ReactApplication)?.reactHost?.currentReactContext` instead of `reactNativeHost`.
