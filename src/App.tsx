@@ -36,7 +36,7 @@ function App(): React.JSX.Element {
 
   return (
     <View style={styles.container}>
-      <StatusBar />
+      <StatusBar barStyle="light-content" />
       <MusicPlayer />
     </View>
   );
@@ -45,7 +45,7 @@ function App(): React.JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#0B0E1A',
   },
   content: {
     flexGrow: 1,

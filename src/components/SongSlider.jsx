@@ -12,9 +12,9 @@ const SongSlider = () => {
         value={position}
         minimumValue={0}
         maximumValue={duration || 1}
-        thumbTintColor="#4b60e3"
-        maximumTrackTintColor="#CCCCCC"
-        minimumTrackTintColor="#4b60e3"
+        thumbTintColor="#A78BFA"
+        maximumTrackTintColor="#2A3152"
+        minimumTrackTintColor="#7C3AED"
         onSlidingComplete={async value => {
           await TrackPlayer.seekTo(value);
         }}
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   time: {
-    color: '#000000',
+    color: '#A0A8C8',
   },
 });
 

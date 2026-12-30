@@ -83,7 +83,7 @@ const MusicPlayer = () => {
         <Icon
           name={isActive ? 'equalizer' : 'play-circle-outline'}
           size={28}
-          color={isActive ? '#4b60e3' : '#555555'}
+          color={isActive ? '#8B5CF6' : '#A0A8C8'}
         />
       </Pressable>
     );
@@ -96,7 +96,7 @@ const MusicPlayer = () => {
           style={styles.backButton}
           hitSlop={12}
           onPress={() => setShowPlayer(false)}>
-          <Icon name="arrow-left" size={26} color="#000000" />
+          <Icon name="arrow-left" size={26} color="#FFFFFF" />
           <Text style={styles.backText}>Back</Text>
         </Pressable>
 
@@ -131,15 +131,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     width: '100%',
-    backgroundColor: '#FFFFFF',
-    paddingTop: 24,
+    backgroundColor: '#0B0E1A',
+    paddingTop: 48,
   },
   header: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#000000',
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#FFFFFF',
     paddingHorizontal: 16,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   list: {
     width: '100%',
@@ -153,12 +153,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 10,
-    borderRadius: 10,
-    backgroundColor: '#F5F5F5',
+    borderRadius: 12,
+    backgroundColor: '#151A2E',
     gap: 12,
   },
   activeSongRow: {
-    backgroundColor: '#E8ECFF',
+    backgroundColor: '#22294D',
+    borderWidth: 1,
+    borderColor: '#7C3AED',
   },
   rowArtwork: {
     width: 52,
@@ -171,20 +173,20 @@ const styles = StyleSheet.create({
   rowTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#000000',
+    color: '#FFFFFF',
   },
   activeRowTitle: {
-    color: '#4b60e3',
+    color: '#C4B5FD',
   },
   rowArtist: {
     fontSize: 12,
-    color: '#555555',
+    color: '#A0A8C8',
     marginTop: 2,
   },
   playerContainer: {
     flex: 1,
     width: '100%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#0B0E1A',
     paddingTop: 48,
     paddingHorizontal: 16,
   },
@@ -206,7 +208,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#000000',
+    color: '#FFFFFF',
   },
   largeArtwork: {
     width: 260,

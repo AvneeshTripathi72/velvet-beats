@@ -30,12 +30,12 @@ const styles = StyleSheet.create({
   name: {
     marginBottom: 8,
     textAlign: 'center',
-    color: '#000000',
+    color: '#FFFFFF',
     fontSize: 24,
     fontWeight: '800',
   },
   artist: {
-    color: '#555555',
+    color: '#A0A8C8',
     textAlign: 'center',
     fontSize: 14,
   },

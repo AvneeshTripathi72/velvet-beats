@@ -28,7 +28,7 @@ const ControlCenter = () => {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
       <Pressable onPress={skipToPrevious}>
-        <Icon name="skip-previous" size={40} color="#000000" />
+        <Icon name="skip-previous" size={40} color="#FFFFFF" />
       </Pressable>
       <Pressable
         onPress={() =>
@@ -36,12 +36,12 @@ const ControlCenter = () => {
         }>
         <Icon
           name={playBackState.state === State.Playing ? 'pause' : 'play'}
-          size={45}
-          color="#4b60e3ff"
+          size={48}
+          color="#A78BFA"
         />
       </Pressable>
       <Pressable onPress={skipToNext}>
-        <Icon name="skip-next" size={40} color="#000000" />
+        <Icon name="skip-next" size={40} color="#FFFFFF" />
       </Pressable>
     </View>
   );
