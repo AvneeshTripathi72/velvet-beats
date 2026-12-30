@@ -7,7 +7,7 @@ A bare React Native (`0.89.1`) music player app powered by `react-native-track-p
 - **All Songs Playlist**: Vertical `FlatList` showing all tracks with artwork thumbnails, titles, artists, and albums.
 - **Now Playing Screen**: Tap any track to open the full player with large artwork, song info, seek slider, and play/pause/skip controls.
 - **Back Navigation**: Dedicated Back button plus Android hardware/gesture `BackHandler` support.
-- **Bundled Audio & Artwork**: Includes 10 Indian classical raga-inspired instrumental tracks (`src/assets/audio/track1.wav`–`track10.wav`) and matching mandala artwork (`src/assets/artwork/track1.png`–`track10.png`).
+- **50 Indian Songs**: Preloaded with 50 unique tracks sourced from the public **iTunes Search API** (30-second audio previews and `600×600` album cover artwork) across Arijit Singh, A. R. Rahman, Shreya Ghoshal, Pritam, and Atif Aslam.
 - **Vector Icons**: `MaterialCommunityIcons` via `react-native-vector-icons`.
 - **Android CI/CD**: GitHub Actions workflow (`.github/workflows/android-apk.yml`) automatically builds and uploads `app-debug.apk` on every push.
 
